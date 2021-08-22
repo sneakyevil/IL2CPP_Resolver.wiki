@@ -5,7 +5,13 @@ Unity::il2cppArray<Unity::CGameObject>* m_pObjects = Unity::Object::FindObjectsO
 ```
 ### Obtaining list via Pre-cached SystemType
 ```cpp
-Unity::il2cppArray<Unity::CGameObject>* m_pObjects = Unity::Object::FindObjectsOfType<Unity::CGameObject>(/*m_pSystemType*/);
+void InitSystemTypes()
+{
+    Unity::il2cppClass* m_pSystemTypeClass = IL2CPP::Class::Find("UnityEngine.GameObject");
+    Unity:il2cppObject* m_pSystemType = IL2CPP::Class::GetSystemType(m_pSystemTypeClass);
+}
+
+Unity::il2cppArray<Unity::CGameObject>* m_pObjects = Unity::Object::FindObjectsOfType<Unity::CGameObject>(m_pSystemType);
 ```
 
 ### Looping through list:
